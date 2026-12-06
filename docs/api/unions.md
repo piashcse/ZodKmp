@@ -60,6 +60,7 @@ val result = animalSchema.safeParse(mapOf("type" to "dog", "name" to "Rex", "goo
 val animalSchema = Zod.discriminatedUnion<Animal>("type", listOf(dogSchema, catSchema))
 ```
 
-The discriminator key should be declared with `Zod.literal(...)` on each option.
-If no literal matches the input value, the schema falls back to trying each option
-in order and returns the first that parses successfully.
+The discriminator key must be declared with `Zod.literal(...)` on each option, and
+discriminator values must be unique. A missing or unrecognized discriminator value
+fails immediately with a `REQUIRED` or `INVALID_UNION` issue; the other options are
+not tried.

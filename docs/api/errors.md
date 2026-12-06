@@ -68,6 +68,18 @@ ZodConfig.errorMap = { issue ->
 
 Returning `null` keeps the built-in message. Call `ZodConfig.reset()` in tests.
 
+### Built-in locales
+
+`ZodLocales` provides ready-made error maps:
+
+```kotlin
+ZodConfig.errorMap = ZodLocales.spanish
+// Also available: ZodLocales.french, ZodLocales.bengali, ZodLocales.english
+```
+
+Custom issue messages (`CUSTOM`) are left unchanged, and `ZodLocales.english` keeps
+the default messages.
+
 ## JSON
 
 `JsonElement` values can be validated directly; objects and arrays are converted to plain
@@ -75,4 +87,13 @@ Kotlin maps and lists:
 
 ```kotlin
 val result = userSchema.safeParseJson(jsonObject)
+```
+
+The full set of JSON helpers is:
+
+```kotlin
+schema.parseJson(json)               // validated value or throws
+schema.safeParseJson(json)           // ZodResult
+schema.parseJsonSuspend(json)        // suspend variant
+schema.safeParseJsonSuspend(json)    // suspend ZodResult
 ```

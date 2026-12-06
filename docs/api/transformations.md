@@ -57,12 +57,13 @@ val result = stringToNumber.safeParse("42.5") // Success with 42.5
 Attach a description or metadata to a schema without changing validation:
 
 ```kotlin
-val userSchema = Zod.string()
-    .describe("The user's full name")
-    .meta(mapOf("kind" to "name", "required" to true))
+val described = Zod.string().describe("The user's full name")
+val withMeta = Zod.string().meta(mapOf("kind" to "name", "required" to true))
 
 // Access the metadata
-val describe = userSchema as ZodDescribe<*>
-println(describe.description) // "The user's full name"
-println(describe.metadata)    // {kind=name, required=true}
+println((described as ZodDescribe<*>).description) // "The user's full name"
+println((withMeta as ZodDescribe<*>).metadata)     // {kind=name, required=true}
 ```
+
+Each call creates a new `ZodDescribe` wrapper, so both cannot be attached to the same
+schema at once — the last one called wins.

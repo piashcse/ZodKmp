@@ -13,11 +13,13 @@ val constrainedArray = Zod.array(Zod.string())
     .max(10, "Array must have at most 10 elements")
     .length(5, "Array must have exactly 5 elements")
     .nonempty("Array must not be empty")
+    .unique("Array elements must be unique")
 ```
 
 ## Tuples
 
-Validate fixed-length arrays with specific types for each position:
+Validate fixed-length arrays with specific types for each position. The input length
+must match exactly, and the parsed value is a `List<Any?>`:
 
 ```kotlin
 val coordinates = Zod.tuple(listOf(Zod.number(), Zod.number()))
@@ -34,9 +36,17 @@ Validate sets where every element matches an element schema:
 val emailSet = Zod.set(Zod.string().email())
 val positiveNumbers = Zod.set(Zod.number().positive())
 
+// With constraints
+val constrainedSet = Zod.set(Zod.string())
+    .min(1, "Set must not be empty")
+    .max(10, "Set must have at most 10 elements")
+    .nonEmpty("Set must not be empty")
+
 // Usage
 val result = emailSet.safeParse(setOf("a@b.com", "c@d.com")) // Success
 ```
+
+Only `Set` values are accepted; lists are rejected rather than converted.
 
 ## Maps
 

@@ -7,22 +7,31 @@ Validate string values with various constraints:
 ```kotlin
 val stringSchema = Zod.string()
 
-// With constraints
+// Length constraints and transforms
 val constrainedString = Zod.string()
     .min(5, "String must be at least 5 characters")
     .max(100, "String must be at most 100 characters")
-    .email("Must be a valid email address")
-    .url("Must be a valid URL")
-    .regex(Regex("^[A-Za-z]+$"), "Must contain only letters")
-    .startsWith("Hello", "Must start with 'Hello'")
-    .endsWith("World", "Must end with 'World'")
-    .includes("test", "Must contain 'test'")
     .trim()
     .toLowerCase()
+
+// Content checks
+val greeting = Zod.string()
+    .startsWith("Hello")
+    .endsWith("World")
+    .includes("test")
+    .regex(Regex("^[A-Za-z ]+$"), "Must contain only letters and spaces")
+
+// Format checks
+val emailSchema = Zod.string().email()
+val urlSchema = Zod.string().url()
 
 // Checks run in declaration order. Lengths count Unicode code points.
 val exactlyTen = Zod.string().length(10)
 ```
+
+String transforms (`trim()`, `toLowerCase()`, `toUpperCase()`) also run in declaration
+order, so `Zod.string().min(4).trim()` checks the raw value while
+`Zod.string().trim().min(4)` checks the trimmed value.
 
 ### String Formats
 
@@ -54,17 +63,21 @@ Validate numeric values:
 ```kotlin
 val numberSchema = Zod.number()
 
-// With constraints
+// `.min` / `.max` are aliases for `.gte` / `.lte`
 val constrainedNumber = Zod.number()
-    .gt(0.0, "Must be greater than 0")
     .gte(5.0, "Must be greater than or equal to 5")
-    .lt(100.0, "Must be less than 100")
     .lte(50.0, "Must be less than or equal to 50")
-    .max(90.0, "Must be at most 90")
     .int("Must be an integer")
-    .nonNegative("Must be non-negative")
     .multipleOf(0.5, "Must be a multiple of 0.5")
-    .finite("Must be a finite number")
+
+// Exclusive bounds and helpers
+val score = Zod.number().gt(0.0).lt(100.0)
+val positive = Zod.number().positive()
+val negative = Zod.number().negative()
+val nonPositive = Zod.number().nonPositive()
+val nonNegative = Zod.number().nonNegative()
+val percentage = Zod.number().range(0.0, 100.0)
+val finite = Zod.number().finite()
 
 // Numeric strings require opt-in coercion:
 Zod.number().safeParse("42")     // Failure
@@ -93,6 +106,9 @@ Validate boolean values:
 ```kotlin
 val booleanSchema = Zod.boolean()
 
+// Require a specific value
+val enabled = Zod.boolean().isEqual(true)
+
 // Strings require opt-in coercion:
 Zod.boolean().safeParse("true")     // Failure
 Zod.coerce.boolean().parse("true")  // true
@@ -100,7 +116,8 @@ Zod.coerce.boolean().parse("true")  // true
 
 ## Date
 
-Validate date values:
+Validate `kotlinx.datetime.LocalDateTime` values. `LocalDate` is also accepted and
+normalized to midnight:
 
 ```kotlin
 val dateSchema = Zod.date()
@@ -116,11 +133,15 @@ Zod.coerce.date().parse("2023-01-01T12:00:00Z")
 
 ## Null & Undefined
 
-Validate null and undefined values:
+Validate null and undefined values. Kotlin represents both as `null` (or a missing
+object property):
 
 ```kotlin
 val nullSchema = Zod.nullType()
 val undefinedSchema = Zod.undefined()
+
+// `Zod.null()` is an alias for Zod.nullType()
+val nullAlias = Zod.`null`()
 ```
 
 ## Literals
@@ -144,7 +165,8 @@ val result2 = statusLiteral.safeParse("deleted")   // Failure
 
 ## Any
 
-Accepts any value without validation:
+Accepts any value without validation. `Zod.unknown()` behaves the same way in this
+implementation; both return `Any?`.
 
 ```kotlin
 val anySchema = Zod.any()
@@ -194,7 +216,8 @@ val result2 = dateSchema.safeParse("2026-01-01") // Failure
 
 ## Nullables
 
-Mark schemas as accepting null values:
+Mark schemas as accepting `null` in addition to the wrapped type. A missing object
+property is still required:
 
 ```kotlin
 val nullableString = Zod.string().nullable()
@@ -207,14 +230,15 @@ val result3 = nullableString.safeParse(42)       // Failure
 
 ## Optionals
 
-Mark schemas as accepting undefined values:
+Mark schemas as accepting `null` and missing object properties. The result is `null`
+in both cases:
 
 ```kotlin
 val optionalString = Zod.string().optional()
 
 // Usage
 val result1 = optionalString.safeParse("hello") // Success
-val result2 = optionalString.safeParse(null)     // Success (undefined)
+val result2 = optionalString.safeParse(null)    // Success with null
 ```
 
 ## Defaults
