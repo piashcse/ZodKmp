@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://piashcse.github.io/ZodKmp/advanced-usage/">
       
       
-        <link rel="prev" href="../getting-started/">
+        <link rel="prev" href="..">
       
       
         <link rel="next" href="../codegen/">
@@ -254,58 +254,21 @@
   
   
   
-  
-    <li class="md-tabs__item">
-      <a href="../getting-started/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Getting Started
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
     
   
   
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="./" class="md-tabs__link">
-        
-  
-  
     
-  
-  Advanced Usage
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../codegen/" class="md-tabs__link">
-        
-  
-  
     
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
   
-  Code Generation
+  
+  Guide
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -317,7 +280,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../api/primitives/" class="md-tabs__link">
+        <a href="../api/" class="md-tabs__link">
           
   
   
@@ -342,44 +305,6 @@
     
   
   Changelog
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../contributing/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Contributing
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../license/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  License
 
       </a>
     </li>
@@ -462,17 +387,36 @@
       
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../getting-started/" class="md-nav__link">
+  
+    
+    
+    
+    
+      
         
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
   
   
   <span class="md-ellipsis">
     
   
-    Getting Started
+    Guide
   
 
     
@@ -480,13 +424,22 @@
   
   
 
-      </a>
-    </li>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
   
 
-    
-      
-      
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
   
   
     
@@ -562,6 +515,50 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#recursive-schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recursive Schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#async-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-interop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Interop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-schema-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Schema Output
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -569,9 +566,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -596,6 +594,14 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
     
       
       
@@ -615,10 +621,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -636,8 +642,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -646,6 +652,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -933,60 +967,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../contributing/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Contributing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../license/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    License
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1024,6 +1004,50 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#recursive-schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recursive Schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#async-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-interop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Interop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-schema-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Schema Output
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1046,7 +1070,7 @@
 
 <h1 id="advanced-usage">Advanced Usage<a class="headerlink" href="#advanced-usage" title="Permanent link">&para;</a></h1>
 <h2 id="error-handling">Error Handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h2>
-<p>ZodKmp provides detailed error information:</p>
+<p><code>ZodResult</code> gives you both a success value and structured failure information:</p>
 <div class="codehilite"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">userSchema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Zod</span><span class="p">.</span><span class="na">objectSchema</span><span class="o">&lt;</span><span class="n">User</span><span class="o">&gt;</span><span class="p">({</span>
 <span class="w">    </span><span class="n">string</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span><span class="w"> </span><span class="n">Zod</span><span class="p">.</span><span class="na">string</span><span class="p">().</span><span class="na">min</span><span class="p">(</span><span class="m">2</span><span class="p">))</span>
 <span class="w">    </span><span class="n">string</span><span class="p">(</span><span class="s">"email"</span><span class="p">,</span><span class="w"> </span><span class="n">Zod</span><span class="p">.</span><span class="na">string</span><span class="p">().</span><span class="na">email</span><span class="p">())</span>
@@ -1060,16 +1084,71 @@
 <span class="kd">val</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userSchema</span><span class="p">.</span><span class="na">safeParse</span><span class="p">(</span><span class="n">mapOf</span><span class="p">(</span><span class="s">"name"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"email"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">"invalid-email"</span><span class="p">))</span>
 
 <span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">ZodResult</span><span class="p">.</span><span class="na">Success</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"Valid data: </span><span class="si">${</span><span class="n">result</span><span class="p">.</span><span class="na">data</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">ZodResult</span><span class="p">.</span><span class="na">Failure</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">result</span><span class="p">.</span><span class="na">error</span><span class="p">.</span><span class="na">errors</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">-&gt;</span>
-<span class="w">            </span><span class="n">println</span><span class="p">(</span><span class="s">"Validation error: </span><span class="si">$</span><span class="n">error</span><span class="s">"</span><span class="p">)</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">ZodResult</span><span class="p">.</span><span class="na">Success</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Valid data: </span><span class="si">${</span><span class="n">result</span><span class="p">.</span><span class="na">data</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">ZodResult</span><span class="p">.</span><span class="na">Failure</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="na">error</span><span class="p">.</span><span class="na">issues</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">issue</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">issue</span><span class="p">.</span><span class="na">path</span><span class="p">.</span><span class="na">renderPath</span><span class="p">()</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">issue</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s"> [</span><span class="si">${</span><span class="n">issue</span><span class="p">.</span><span class="na">code</span><span class="si">}</span><span class="s">]"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+
+<p>See <a href="../api/errors/">Errors and results</a> for issue codes, <code>flatten()</code>, result helpers,
+throwing variants and localized messages.</p>
+<h2 id="recursive-schemas">Recursive Schemas<a class="headerlink" href="#recursive-schemas" title="Permanent link">&para;</a></h2>
+<p><code>Zod.lazy</code> defers building a schema until it is used, which makes self-referencing
+schemas possible:</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">category</span><span class="p">:</span><span class="w"> </span><span class="n">ZodSchema</span><span class="o">&lt;</span><span class="n">Category</span><span class="o">&gt;</span>
+<span class="n">category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Zod</span><span class="p">.</span><span class="na">lazy</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Zod</span><span class="p">.</span><span class="na">objectSchema</span><span class="o">&lt;</span><span class="n">Category</span><span class="o">&gt;</span><span class="p">({</span>
+<span class="w">        </span><span class="n">string</span><span class="p">(</span><span class="s">"name"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">field</span><span class="p">(</span><span class="s">"children"</span><span class="p">,</span><span class="w"> </span><span class="n">Zod</span><span class="p">.</span><span class="na">array</span><span class="p">(</span><span class="n">category</span><span class="p">))</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Category</span><span class="p">(</span>
+<span class="w">            </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="o">[</span><span class="s">"name"</span><span class="o">]</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">            </span><span class="n">children</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="o">[</span><span class="s">"children"</span><span class="o">]</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Category</span><span class="o">&gt;</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="async-validation">Async Validation<a class="headerlink" href="#async-validation" title="Permanent link">&para;</a></h2>
+<p>Use <code>refineSuspend</code> for checks that need <code>suspend</code> calls, such as a database or
+network lookup, and parse with <code>safeParseSuspend</code> / <code>parseSuspend</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">uniqueUsername</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Zod</span><span class="p">.</span><span class="na">string</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">min</span><span class="p">(</span><span class="m">3</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">refineSuspend</span><span class="p">({</span><span class="w"> </span><span class="n">username</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">userRepository</span><span class="p">.</span><span class="na">isAvailable</span><span class="p">(</span><span class="n">username</span><span class="p">)</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Username is already taken"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">isAvailable</span><span class="p">(</span><span class="n">username</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">uniqueUsername</span><span class="p">.</span><span class="na">safeParseSuspend</span><span class="p">(</span><span class="n">username</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">ZodResult</span><span class="p">.</span><span class="na">Success</span>
+</code></pre></div>
+
+<p>Schemas that contain suspend refinements throw <code>IllegalStateException</code> from the
+synchronous <code>parse</code> / <code>safeParse</code>.</p>
+<h2 id="json-interop">JSON Interop<a class="headerlink" href="#json-interop" title="Permanent link">&para;</a></h2>
+<p>Convert a <code>JsonElement</code> to plain Kotlin values and validate it directly:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.serialization.json.buildJsonObject</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.serialization.json.put</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildJsonObject</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">put</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ada"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">put</span><span class="p">(</span><span class="s">"email"</span><span class="p">,</span><span class="w"> </span><span class="s">"ada@example.com"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userSchema</span><span class="p">.</span><span class="na">safeParseJson</span><span class="p">(</span><span class="n">json</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The suspend variants are <code>safeParseJsonSuspend</code> and <code>parseJsonSuspend</code>; <code>parseJson</code>
+returns the validated value or throws.</p>
+<h2 id="json-schema-output">JSON Schema Output<a class="headerlink" href="#json-schema-output" title="Permanent link">&para;</a></h2>
+<p>Generate a structural JSON Schema (draft 2020-12 style) from any schema:</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">jsonSchema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userSchema</span><span class="p">.</span><span class="na">toJsonSchema</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Object properties, required keys, arrays, unions, literals, enums and supported
+constraints are emitted. Transforms, refinements, <code>catch</code> and preprocessors are
+represented by their input schema; recursive <code>Zod.lazy</code> schemas become
+<code>$ref</code>/<code>$defs</code> entries.</p>
 
 
 
