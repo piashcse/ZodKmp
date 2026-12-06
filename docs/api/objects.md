@@ -20,6 +20,28 @@ val userSchema = Zod.objectSchema<User>({
 }
 ```
 
+## Optional Fields
+
+Use the builder helpers to mark fields optional without calling `.optional()` yourself:
+
+```kotlin
+val profileSchema = Zod.objectSchema<Profile>({
+    string("name", Zod.string())
+    optionalString("nickname")
+    optionalNumber("score")
+    optionalBoolean("isActive")
+}) { map ->
+    Profile(
+        name = map["name"] as String,
+        nickname = map["nickname"] as String?,
+        score = map["score"] as Double?,
+        isActive = map["isActive"] as Boolean?
+    )
+}
+```
+
+`optionalField(name, schema)` does the same for any schema type.
+
 ## Strict Objects
 
 Strict objects (reject unknown keys):
@@ -114,7 +136,7 @@ val result = updateSettings.safeParse(mapOf("profile" to mapOf("displayName" to 
 
 ## Merge
 
-Combine two object schemas into one. Merged keys must not overlap:
+Combine two object schemas into one. Later definitions win for duplicate keys:
 
 ```kotlin
 val baseSchema = Zod.objectSchema<Base>({
@@ -137,7 +159,7 @@ val combined = baseSchema and profileSchema
 
 ## Extend
 
-Combine two object schemas, allowing overlapping keys (the right-hand schema wins):
+Add or override fields in an object schema. This behaves like `merge`:
 
 ```kotlin
 val extended = baseSchema.extend(profileSchema)

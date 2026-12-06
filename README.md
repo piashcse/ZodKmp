@@ -61,6 +61,13 @@ val userSchema = Zod.objectSchema<User>({
     )
 }
 
+val input = mapOf(
+    "name" to "Ada",
+    "email" to "ada@example.com",
+    "age" to 30.0,
+    "isActive" to true
+)
+
 when (val result = userSchema.safeParse(input)) {
     is ZodResult.Success -> println(result.data)
     is ZodResult.Failure -> result.error.issues.forEach { issue ->
@@ -88,7 +95,8 @@ val user = try {
 Zod.string()
 Zod.number()
 Zod.boolean()
-Zod.date()            // kotlinx.datetime.LocalDateTime
+Zod.boolean().isEqual(true)
+Zod.date()            // kotlinx.datetime.LocalDateTime (LocalDate also accepted)
 Zod.long()
 Zod.nullType()        // or Zod.`null`()
 Zod.undefined()
@@ -101,31 +109,34 @@ Zod.void()
 ### Strings
 
 ```kotlin
+// Length and transforms
+Zod.string().min(2).max(100).trim().toLowerCase().toUpperCase()
+
+// Content checks
 Zod.string()
-    .min(2)
-    .max(100)
-    .email()
-    .url()
-    .uuid()
-    .ipv4()
-    .ipv6()
-    .ip()
-    .emoji()
-    .cuid()
-    .cuid2()          // exactly 24 chars by default
-    .ulid()
-    .nanoid()         // exactly 21 chars by default
-    .base64()
-    .base64url()
-    .datetime()       // ISO-8601 date-time, offsets allowed, date-only rejected
-    .regex(Regex("^[A-Z]+$"))
     .startsWith("A")
     .endsWith("Z")
     .includes("mid")
-    .trim()
-    .toLowerCase()
-    .toUpperCase()
-    .refine({ !it.contains(" ") }) { "must not contain spaces" }
+    .regex(Regex("^[A-Z]+$"))
+
+// Format checks
+Zod.string().email()
+Zod.string().url()
+Zod.string().uuid()
+Zod.string().ipv4()
+Zod.string().ipv6()
+Zod.string().ip()
+Zod.string().emoji()
+Zod.string().cuid()
+Zod.string().cuid2()      // exactly 24 chars by default
+Zod.string().ulid()
+Zod.string().nanoid()     // exactly 21 chars by default
+Zod.string().base64()
+Zod.string().base64url()
+Zod.string().datetime()   // ISO-8601 date-time, offsets allowed, date-only rejected
+
+// Custom refinement
+Zod.string().refine({ !it.contains(" ") }) { "must not contain spaces" }
 ```
 
 Checks run in declaration order, so `min(4).trim()` validates the untrimmed value while
@@ -136,19 +147,21 @@ Checks run in declaration order, so `min(4).trim()` validates the untrimmed valu
 
 ```kotlin
 Zod.number()
-    .min(0.0)
-    .max(100.0)
-    .gt(0.0)
+    .min(0.0)          // alias for gte
+    .max(100.0)        // alias for lte
     .gte(1.0)
     .lt(100.0)
-    .lte(99.0)
     .int()
-    .positive()
-    .negative()
-    .nonPositive()
-    .nonNegative()
     .multipleOf(0.5)
+    .range(0.0, 100.0)
     .finite()
+
+// Individual checks
+Zod.number().gt(0.0)
+Zod.number().positive()
+Zod.number().negative()
+Zod.number().nonPositive()
+Zod.number().nonNegative()
 ```
 
 Numeric strings are **not** accepted implicitly:
@@ -181,7 +194,8 @@ Primitive arrays (`IntArray`, `DoubleArray`, ...) are accepted by `Zod.array`.
 val schema = Zod.objectSchema<User>({
     string("name", Zod.string().min(2))
     optionalString("nickname")
-    field("address", addressSchema)
+    optionalField("address", addressSchema)
+    field("tags", Zod.array(Zod.string()))
 }) { map -> /* construct User */ }
 
 schema.strict()       // reject unknown keys
@@ -325,6 +339,8 @@ val json = buildJsonObject {
 val result = userSchema.safeParseJson(json) // JsonObject/JsonArray become plain Kotlin values
 ```
 
+Also available: `parseJson`, `safeParseJsonSuspend` and `parseJsonSuspend`.
+
 ### Errors and results
 
 ```kotlin
@@ -345,7 +361,13 @@ schema.safeParse(input).fold(onSuccess = { it }, onFailure = { it.errors.size })
 ```
 
 Paths are structured (`ZodPathSegment.Property` / `ZodPathSegment.Index`) and render as
-`address.city` or `tags[1]`. Use `ZodConfig.errorMap = { issue -> ... }` to localize messages.
+`address.city` or `tags[1]`. Use `ZodConfig.errorMap = { issue -> ... }` to localize messages,
+or one of the built-in maps:
+
+```kotlin
+ZodConfig.errorMap = ZodLocales.spanish
+// Also: ZodLocales.french, ZodLocales.bengali, ZodLocales.english
+```
 
 `toJsonSchema()` converts a schema to a structural JSON Schema object:
 
@@ -368,7 +390,7 @@ Foojay resolver.
 
 ## Contributing
 
-See [docs/contributing.md](docs/contributing.md). Please run the tests and `apiDump` before
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please run the tests and `apiDump` before
 opening a pull request.
 
 ## License

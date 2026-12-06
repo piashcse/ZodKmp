@@ -25,28 +25,25 @@ theme:
         icon: material/brightness-4
         name: Switch to system preference
   features:
-   - navigation.tabs  # 👈 enables top tab bar
-  hide:
-   - navigation
+    - navigation.tabs
 
 nav:
   - Home: index.md
-  - Getting Started: getting-started.md
-  - Advanced Usage: advanced-usage.md
-  - Code Generation: codegen.md
+  - Guide:
+      - Advanced Usage: advanced-usage.md
+      - Code Generation: codegen.md
   - API Reference:
-    - Primitives: api/primitives.md
-    - Objects: api/objects.md
-    - Collections: api/collections.md
-    - Unions: api/unions.md
-    - Enums: api/enums.md
-    - Intersections: api/intersections.md
-    - Transformations: api/transformations.md
-    - Refinements: api/refinements.md
-    - Errors: api/errors.md
+      - Overview: api/index.md
+      - Primitives: api/primitives.md
+      - Objects: api/objects.md
+      - Collections: api/collections.md
+      - Unions: api/unions.md
+      - Enums: api/enums.md
+      - Intersections: api/intersections.md
+      - Transformations: api/transformations.md
+      - Refinements: api/refinements.md
+      - Errors: api/errors.md
   - Changelog: changelog.md
-  - Contributing: contributing.md
-  - License: license.md
 
 repo_url: https://github.com/piashcse/zodkmp
 edit_uri: edit/main/docs/
@@ -55,7 +52,6 @@ extra_css:
   - css/extra.css
 plugins:
   - search
-  - meta  # 👈 Required for per-page 'hide' to work
 
 markdown_extensions:
   - markdown.extensions.admonition

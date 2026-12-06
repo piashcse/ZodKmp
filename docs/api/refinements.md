@@ -32,8 +32,9 @@ val conditionalSchema = Zod.objectSchema<Conditional>({
 
 ## Suspend Refinements
 
-Run asynchronous validation rules (e.g. database or network checks). Requires
-`kotlinx-coroutines-core`:
+Run asynchronous validation rules (e.g. database or network checks). Call them from a
+coroutine; your application supplies the coroutine runtime (for example
+`kotlinx-coroutines-core`):
 
 ```kotlin
 val uniqueUsername = Zod.string()

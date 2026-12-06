@@ -42,7 +42,19 @@ data class User(
 val result = UserZod.schema.safeParse(input)
 ```
 
-The processor generates `<ClassName>Zod.schema` in the same package.
+The processor generates `<ClassName>Zod.schema` in the same package:
+
+```kotlin
+public object UserZod {
+    public val schema: ZodObjectSchema<User> =
+        Zod.objectSchema<User>({ /* generated shape */ }) { map ->
+            User(/* generated field parsing */)
+        }
+}
+```
+
+`Int` fields use `Zod.number().int()`, `Float` values are converted from `Double`, and
+nullable fields are wrapped with `.optional()`.
 
 ## Supported types
 
